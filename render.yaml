@@ -1,0 +1,21 @@
+services:
+  - type: web
+    name: medverify-healthcare-mcp
+    runtime: node
+    plan: free
+    region: oregon
+    rootDir: healthcare-mcp-public
+    buildCommand: npm install && cd server && npm install
+    startCommand: npm run start:mcp-http
+    healthCheckPath: /health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: MCP_PATH
+        value: /mcp
+      - key: CACHE_TTL
+        value: "86400"
+      - key: FDA_API_KEY
+        sync: false
+      - key: PUBMED_API_KEY
+        sync: false
